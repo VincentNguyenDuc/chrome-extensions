@@ -17,6 +17,7 @@ const FILES_WITH_PLACEHOLDERS = [
   'wxt.config.ts',
   'README.md',
   'entrypoints/popup/index.html',
+  'assets/icon.svg',
 ];
 
 const { values, positionals } = parseArgs({

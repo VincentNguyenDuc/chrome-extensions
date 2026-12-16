@@ -14,6 +14,7 @@ npm workspaces; each extension is built with WXT (https://wxt.dev).
 
 - Each extension is self-contained: no imports across `extensions/*` folders. If code needs sharing,
   propose a `packages/` workspace first.
+- Icon: edit `assets/icon.svg`; `@wxt-dev/auto-icons` generates the PNG sizes (greyscale in dev builds).
 - Manifest fields go in `wxt.config.ts` (`manifest: {...}`), not a hand-written manifest.json. Version comes
   from the extension's `package.json`.
 - WXT auto-imports `browser`, `storage`, `defineBackground`, `defineContentScript`, and everything in

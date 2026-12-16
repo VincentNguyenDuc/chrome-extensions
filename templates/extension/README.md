@@ -18,5 +18,6 @@ select `.output/chrome-mv3` (or `.output/chrome-mv3-dev` while `dev` is running)
 
 - `entrypoints/` — background, popup, content scripts, options, etc. ([WXT entrypoints](https://wxt.dev/guide/essentials/entrypoints.html))
 - `utils/` — shared code, auto-imported
-- `public/` — static assets copied as-is (put icons in `public/icon/{16,32,48,128}.png`)
+- `assets/icon.svg` — the extension icon; all PNG sizes are generated from it at build time
+- `public/` — static assets copied as-is
 - `wxt.config.ts` — manifest fields and build config

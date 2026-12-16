@@ -2,6 +2,10 @@ import { defineConfig } from 'wxt';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
+  modules: ['@wxt-dev/auto-icons'],
+  autoIcons: {
+    baseIconPath: 'assets/icon.svg',
+  },
   manifest: {
     name: 'Reverse Playlist for YouTube',
     description: 'Watch any YouTube playlist backwards, from the last video to the first.',

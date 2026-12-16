@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Reverse Playlist for YouTube</title>
+  <rect width="128" height="128" rx="28" fill="#cc0000"/>
+  <!-- Play triangle pointing backwards -->
+  <path d="M26 64 66 40v48z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Playlist rows -->
+  <g fill="#fff">
+    <rect x="80" y="38" width="24" height="10" rx="5"/>
+    <rect x="80" y="59" width="24" height="10" rx="5"/>
+    <rect x="80" y="80" width="24" height="10" rx="5"/>
+  </g>
+</svg>
