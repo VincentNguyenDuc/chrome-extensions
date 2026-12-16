@@ -22,6 +22,11 @@ function setup(current: number, options: Parameters<typeof renderWatchPage>[0] =
     signal: listeners.signal,
   });
   window.addEventListener('ended', reverser.onEnded, { capture: true, signal: listeners.signal });
+  window.addEventListener('click', reverser.onClick, { capture: true, signal: listeners.signal });
+  window.addEventListener('keydown', reverser.onKeyDown, {
+    capture: true,
+    signal: listeners.signal,
+  });
 
   // Stand-in for YouTube's own autoplay listener on the <video>.
   const video = document.querySelector('video') as HTMLVideoElement;
@@ -129,5 +134,55 @@ describe('reverser', () => {
     end(video);
     expect(clicked).toEqual([]);
     expect(ytEndedHandler).toHaveBeenCalledOnce();
+  });
+});
+
+describe('player Next/Previous', () => {
+  const indexOf = (href: string) => new URL(href, url).searchParams.get('index');
+  const press = (key: string, target: EventTarget = document.body) =>
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, shiftKey: true, bubbles: true }));
+
+  it('Next button goes to the previous item, Previous button to the next item', () => {
+    setup(3);
+    const ytNextHandler = vi.fn();
+    const next = document.querySelector<HTMLElement>('.ytp-next-button');
+    next?.addEventListener('click', ytNextHandler);
+
+    next?.querySelector('svg')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    document.querySelector<HTMLElement>('.ytp-prev-button')?.click();
+
+    expect(clicked.map(indexOf)).toEqual(['2', '4']);
+    expect(ytNextHandler).not.toHaveBeenCalled();
+  });
+
+  it('Next on video #1 does nothing', () => {
+    setup(1);
+    document.querySelector<HTMLElement>('.ytp-next-button')?.click();
+    expect(clicked).toEqual([]);
+  });
+
+  it('swaps Shift+N and Shift+P', () => {
+    setup(3);
+    const ytShortcutHandler = vi.fn();
+    document.addEventListener('keydown', ytShortcutHandler, { signal: listeners.signal });
+    press('N');
+    press('P');
+    expect(clicked.map(indexOf)).toEqual(['2', '4']);
+    expect(ytShortcutHandler).not.toHaveBeenCalled();
+  });
+
+  it('ignores shortcuts while typing', () => {
+    setup(3);
+    document.body.insertAdjacentHTML('beforeend', '<input id="search" />');
+    press('N', document.querySelector('#search') as HTMLElement);
+    expect(clicked).toEqual([]);
+  });
+
+  it('leaves the buttons alone when the playlist is not reversed', () => {
+    reversedIds = new Set();
+    setup(3);
+    document.querySelector<HTMLElement>('.ytp-next-button')?.click();
+    press('N');
+    expect(clicked).toEqual([`/watch?v=next&list=${LIST}`]);
   });
 });

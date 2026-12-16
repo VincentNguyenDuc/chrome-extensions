@@ -29,6 +29,8 @@ export default defineContentScript({
     // Capture phase on window runs before YouTube's own listeners on the <video>.
     ctx.addEventListener(window, 'timeupdate', reverser.onTimeUpdate, { capture: true });
     ctx.addEventListener(window, 'ended', reverser.onEnded, { capture: true });
+    ctx.addEventListener(window, 'click', reverser.onClick, { capture: true });
+    ctx.addEventListener(window, 'keydown', reverser.onKeyDown, { capture: true });
 
     function syncBadge() {
       const id = getPlaylistId(currentUrl());

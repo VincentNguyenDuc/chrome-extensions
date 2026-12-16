@@ -32,6 +32,10 @@ export function renderWatchPage({
     <ytd-watch-flexy>
       <div id="movie_player" class="html5-video-player ${ad ? 'ad-showing' : ''}">
         <video class="html5-main-video"></video>
+        <div class="ytp-left-controls">
+          <a class="ytp-prev-button ytp-button" href="/watch?v=prev&list=${LIST}"><svg></svg></a>
+          <a class="ytp-next-button ytp-button" href="/watch?v=next&list=${LIST}"><svg></svg></a>
+        </div>
       </div>
       <ytd-playlist-panel-renderer id="playlist">
         <div id="header-description">
