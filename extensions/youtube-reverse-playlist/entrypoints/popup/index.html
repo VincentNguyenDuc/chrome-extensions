@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reverse Playlist for YouTube</title>
+  </head>
+  <body>
+    <main>
+      <h1>Reverse Playlist</h1>
+
+      <p id="message" class="message" hidden></p>
+
+      <section id="controls" hidden>
+        <p class="playlist">
+          <span id="title" class="title"></span>
+          <span id="position" class="position"></span>
+        </p>
+
+        <label class="toggle">
+          <input id="reverse" type="checkbox" />
+          <span>Play this playlist in reverse</span>
+        </label>
+
+        <button id="start-from-end" type="button">Start from the last video</button>
+
+        <p class="hint">When a video ends, the previous one in the playlist plays next.</p>
+        <p id="error" class="error" hidden></p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
